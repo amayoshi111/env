@@ -16,7 +16,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 - 既存のシェル設定ファイル(`.bash*`, `.zshrc`等)を削除し、シンボリンクを作成
 - `.gitconfig`を`[include]`方式で取り込み(ユーザー設定を上書きしない)
 - `nvim/` → `~/.config/nvim` のシンボリンク
-- `.claude.md` → `~/.claude/CLAUDE.md` のシンボリンク
+- `.claude.md` → `~/.claude/CLAUDE.md`、`claude/keybindings.json` → `~/.claude/keybindings.json` のシンボリンク
 - Warp/Ghosttyターミナル設定(macOSのみ)
 - `kde.zsh`の実行(LinuxのKDE Plasmaのみ)
 - git completion/promptスクリプトのダウンロード
@@ -42,8 +42,9 @@ KDEの設定だけを適用する場合は`kde.zsh`を単独で実行する(`set
 このスクリプトは以下を行う:
 - `konsole/`の配色とプロファイル → `~/.local/share/konsole/` のシンボリンク
 - `konsole/*.rc`(ショートカット) → `~/.local/share/kxmlgui5/konsole/` にコピー。Konsoleが起動時に書き換えるためリンクにしない。既にあるファイルは上書きしないので、変更を反映するときは消してから再実行する
-- `konsolerc`に既定プロファイル、タブの位置、終了確認の省略を書き込む
+- `konsolerc`に既定プロファイルと終了確認の省略を書き込む
 - KWinスクリプトのkrect(GitHubからダウンロードし、SHA-256を照合)と`kwin/quarters`をインストールし、`Ctrl+Shift`のウィンドウ操作キーを割り当てる
+- `Meta+Q`をウィンドウを閉じるキーにする(既定の`Alt+F4`とアクティビティスイッチャーの`Meta+Q`は外す)
 
 ## Architecture
 
@@ -73,6 +74,10 @@ Raycast(Window Management)と同じキーを使う。左・中央・右・最大
 
 - KWinは`Shift+1`を`!`として受け取るため、数字キーは`Ctrl+!`のような記号で登録している。US配列が前提
 - krectのキーは`kglobalshortcutsrc`を直接編集せず、D-Bus(`setForeignShortcutKeys`)で割り当てる。直接編集するとKWinに上書きされる
+
+### KonsoleとClaude Codeの貼り付けキー
+
+Konsoleが`Ctrl+V`をテキストの貼り付けに使うため、Claude Codeの画像貼り付け(既定は`Ctrl+V`)には`Alt+V`も割り当てている(`claude/keybindings.json`)。
 
 ## System Dependencies (NeoVim)
 
