@@ -28,4 +28,7 @@ sudo /usr/sbin/restorecon -R "$SDDM_CONFIG_DIR"
 sudo mkdir -p /etc/sddm.conf.d
 printf '[General]\nDisplayServer=wayland\n' | sudo tee /etc/sddm.conf.d/50-wayland.conf > /dev/null
 
+# openSUSE既定のdisplay-manager-legacy.serviceはgetty@tty1を止めないため、tty1を取り合ってSDDMが起動に失敗する
+sudo systemctl enable --force sddm.service
+
 echo "Done. Reboot to apply."
