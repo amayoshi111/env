@@ -88,11 +88,29 @@ setup_warp_terminal() {
     esac
 }
 
+setup_kde() {
+    log "Setting up KDE configuration"
+
+    case "${OSTYPE}" in
+        linux*)
+            if [[ "$XDG_CURRENT_DESKTOP" == *KDE* ]]; then
+                "$SCRIPT_DIR/kde.zsh"
+            else
+                log "KDE Plasma is not running, skipping KDE setup"
+            fi
+            ;;
+        *)
+            log "Unsupported OS type: $OSTYPE, skipping KDE setup"
+            ;;
+    esac
+}
+
 setup_claude_config() {
     log "Setting up Claude Code configuration"
 
     safe_mkdir ~/.claude
     create_symlink "$SCRIPT_DIR/.claude.md" ~/.claude/CLAUDE.md "Claude Code configuration"
+    create_symlink "$SCRIPT_DIR/claude/keybindings.json" ~/.claude/keybindings.json "Claude Code keybindings"
 }
 
 setup_git_completion() {
@@ -163,6 +181,7 @@ main() {
     setup_shell_config
     setup_neovim
     setup_warp_terminal
+    setup_kde
     setup_claude_config
     setup_git_completion
 

@@ -1,4 +1,7 @@
 ---
+"workspace:new_window": cmd-shift-N
+"workspace:new_tab": cmd-shift-T
+"app:reopen_closed_session": none
 "workspace:toggle_agent_management_view": none
 "editor_view:clear_and_copy_lines": none
 "workspace:left_panel_agent_conversations": none

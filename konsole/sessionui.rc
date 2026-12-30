@@ -1,0 +1,11 @@
+<!DOCTYPE gui SYSTEM "kpartgui.dtd">
+<gui name="session" version="1">
+  <ActionProperties scheme="Default">
+    <Action name="edit_copy" shortcut="Ctrl+C; Ctrl+Ins"/>
+    <Action name="edit_paste" shortcut="Ctrl+V; Shift+Ins"/>
+    <Action name="close-session" shortcut="Ctrl+W"/>
+    <Action name="select-mode" shortcut=""/>
+    <Action name="paste-selection" shortcut=""/>
+    <Action name="clear-history-and-reset" shortcut=""/>
+  </ActionProperties>
+</gui>
