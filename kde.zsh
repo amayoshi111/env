@@ -1,5 +1,5 @@
 #!/bin/zsh
-# KDE Plasma 6向けの設定(Konsoleとウィンドウ操作キー)。set.zshから呼ばれるが、単独でも実行できる
+# KDE Plasma 6向けの設定(Konsole、ウィンドウ操作キー、入力メソッド)。set.zshから呼ばれるが、単独でも実行できる
 
 set -e
 
@@ -103,6 +103,17 @@ setup_window_keys() {
     set_global_key kwin "Window Close" "0x10000000 | 0x51"
 }
 
+setup_input_method() {
+    (( $+commands[ibus] )) || return 0
+    log "Setting up input method"
+
+    # mozc-jpは直接入力で始まるため、切り替えるたびにひらがなになるmozc-onを使う
+    local engines="['xkb:us::eng', 'mozc-on']"
+    gsettings set org.freedesktop.ibus.general preload-engines "$engines"
+    gsettings set org.freedesktop.ibus.general engines-order "$engines"
+}
+
 setup_konsole
 setup_window_keys
+setup_input_method
 log "KDE setup completed"
