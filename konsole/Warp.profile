@@ -1,7 +1,7 @@
 [Appearance]
 ColorScheme=gruvbox-dark-soft
 DimmValue=50
-Font=Moralerspace Neon HW,11,-1,5,400,0,0,0,0,0,0,0,0,0,0,1
+Font=Moralerspace Neon HW,12,-1,5,400,0,0,0,0,0,0,0,0,0,0,1
 
 [Cursor Options]
 CursorShape=1
