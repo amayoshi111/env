@@ -48,13 +48,13 @@ install_kwin_script() {
     kwriteconfig6 --file kwinrc --group Plugins --key "${id}Enabled" --type bool true
 }
 
-# $1: krectのアクション名, $2: 表示名, $3: Qtのキーコード(省略すると割り当てを外す)
-set_krect_key() {
+# $1: コンポーネント名, $2: アクション名, $3: Qtのキーコード(省略すると割り当てを外す)
+set_global_key() {
     local keys="@a(ai) []"
     [[ -n "$3" ]] && keys="[([$(($3)), 0, 0, 0],)]"
     gdbus call --session --dest org.kde.kglobalaccel --object-path /kglobalaccel \
         --method org.kde.KGlobalAccel.setForeignShortcutKeys \
-        "['kwin', 'krect-$1', 'KWin', 'krect: $2']" "$keys" > /dev/null
+        "['$1', '$2', '', '']" "$keys" > /dev/null
 }
 
 setup_window_keys() {
@@ -83,21 +83,24 @@ setup_window_keys() {
 
     # Raycastで使っていた操作だけに割り当てる。数字はUS配列のShift+5/6が%/^になるためCtrl+記号で登録する
     local ctrl=0x04000000 ctrl_shift=0x06000000
-    set_krect_key left                 "Left"                 "$ctrl_shift | 0x48"
-    set_krect_key center               "Center"               "$ctrl_shift | 0x4b"
-    set_krect_key right                "Right"                "$ctrl_shift | 0x4c"
-    set_krect_key maximize             "Maximize"             "$ctrl_shift | 0x4d"
-    set_krect_key left-three-quarters  "Left Three Quarters"  "$ctrl | 0x25"
-    set_krect_key right-three-quarters "Right Three Quarters" "$ctrl | 0x5e"
-    set_krect_key prev-display         "Prev Display"         "$ctrl_shift | 0x01000012"
-    set_krect_key next-display         "Next Display"         "$ctrl_shift | 0x01000014"
+    set_global_key kwin krect-left                 "$ctrl_shift | 0x48"
+    set_global_key kwin krect-center               "$ctrl_shift | 0x4b"
+    set_global_key kwin krect-right                "$ctrl_shift | 0x4c"
+    set_global_key kwin krect-maximize             "$ctrl_shift | 0x4d"
+    set_global_key kwin krect-left-three-quarters  "$ctrl | 0x25"
+    set_global_key kwin krect-right-three-quarters "$ctrl | 0x5e"
+    set_global_key kwin krect-prev-display         "$ctrl_shift | 0x01000012"
+    set_global_key kwin krect-next-display         "$ctrl_shift | 0x01000014"
 
     local name
-    for name in "Top" "Bottom" "Left Two Thirds" "Right Two Thirds" "Left Third" "Right Third" \
-        "Center Two Thirds" "Center Third" "Center Three Quarters" \
-        "Top Left" "Top Right" "Bottom Left" "Bottom Right" "Sixth "{1..6}; do
-        set_krect_key "${${(L)name}// /-}" "$name"
+    for name in top bottom {left,right,center}-{two-thirds,third} center-three-quarters \
+        {top,bottom}-{left,right} sixth-{1..6}; do
+        set_global_key kwin "krect-$name"
     done
+
+    # Meta+Qは既定でアクティビティスイッチャーが使っているので、先に外す
+    set_global_key plasmashell "manage activities"
+    set_global_key kwin "Window Close" "0x10000000 | 0x51"
 }
 
 setup_konsole
