@@ -45,6 +45,7 @@ KDEの設定だけを適用する場合は`kde.zsh`を単独で実行する(`set
 - `konsolerc`に既定プロファイルと終了確認の省略を書き込む
 - KWinスクリプトのkrect(GitHubからダウンロードし、SHA-256を照合)と`kwin/quarters`をインストールし、`Ctrl+Shift`のウィンドウ操作キーを割り当てる
 - `Meta+Q`をウィンドウを閉じるキーにする(既定の`Alt+F4`とアクティビティスイッチャーの`Meta+Q`は外す)
+- ibusの入力エンジンを英字(`xkb:us::eng`)とひらがな(`mozc-on`)の2つにする。`mozc-jp`は直接入力で始まり、切り替えても英字のままになるため使わない
 
 ## Architecture
 
@@ -74,6 +75,12 @@ Raycast(Window Management)と同じキーを使う。左・中央・右・最大
 
 - KWinは`Shift+1`を`!`として受け取るため、数字キーは`Ctrl+!`のような記号で登録している。US配列が前提
 - krectのキーは`kglobalshortcutsrc`を直接編集せず、D-Bus(`setForeignShortcutKeys`)で割り当てる。直接編集するとKWinに上書きされる
+
+### Konsoleのペインとタブのキー
+
+macOSのWarpに合わせ、`Ctrl+D`で左右分割、`Ctrl+Shift+D`で上下分割する。`Ctrl+W`はペイン・タブを閉じる。新しいタブとウィンドウは既定の`Ctrl+Shift+T`と`Ctrl+Shift+N`を使い、Warpも`Cmd+Shift+T`と`Cmd+Shift+N`にしている。
+
+`Ctrl+D`(EOF、nvimの半画面スクロール)と`Ctrl+W`(単語削除、nvimのバッファを閉じる操作)は、Konsoleが先に受け取るためシェルやnvimに届かない。
 
 ### KonsoleとClaude Codeの貼り付けキー
 
