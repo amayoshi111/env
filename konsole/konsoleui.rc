@@ -1,6 +1,8 @@
 <!DOCTYPE gui SYSTEM "kpartgui.dtd">
 <gui name="konsole" version="1">
   <ActionProperties scheme="Default">
+    <Action name="split-view-left-right" shortcut="Ctrl+D"/>
+    <Action name="split-view-top-bottom" shortcut="Ctrl+Shift+D"/>
     <Action name="focus-view-next" shortcut="Ctrl+]"/>
     <Action name="focus-view-prev" shortcut="Ctrl+["/>
     <Action name="focus-view-left" shortcut=""/>
