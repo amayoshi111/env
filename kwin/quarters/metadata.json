@@ -1,0 +1,11 @@
+{
+  "KPlugin": {
+    "Name": "quarters",
+    "Description": "Snap the active window to one of four quarter-width columns",
+    "Id": "quarters",
+    "Version": "1.0.0"
+  },
+  "X-Plasma-API": "javascript",
+  "X-Plasma-MainScript": "code/main.js",
+  "KPackageStructure": "KWin/Script"
+}
