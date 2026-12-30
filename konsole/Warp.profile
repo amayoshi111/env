@@ -15,8 +15,6 @@ LocalTabTitleFormat=%d
 Name=Warp
 
 [Interaction Options]
-AllowMouseTracking=true
-AutoCopySelectedText=false
 ClearSelectionOnCopy=true
 
 [Terminal Features]
