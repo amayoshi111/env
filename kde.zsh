@@ -36,7 +36,7 @@ setup_konsole() {
     done
 
     kwriteconfig6 --file konsolerc --group "Desktop Entry" --key DefaultProfile Warp.profile
-    kwriteconfig6 --file konsolerc --group TabBar --key TabBarPosition Left
+    kwriteconfig6 --file konsolerc --group "Notification Messages" --key CloseAllEmptyTabs true
     kwriteconfig6 --file konsolerc --group "Notification Messages" --key CloseAllTabs true
     kwriteconfig6 --file konsolerc --group "Notification Messages" --key CloseSingleTab true
 }
