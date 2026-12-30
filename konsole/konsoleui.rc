@@ -1,0 +1,11 @@
+<!DOCTYPE gui SYSTEM "kpartgui.dtd">
+<gui name="konsole" version="1">
+  <ActionProperties scheme="Default">
+    <Action name="focus-view-next" shortcut="Ctrl+]"/>
+    <Action name="focus-view-prev" shortcut="Ctrl+["/>
+    <Action name="focus-view-left" shortcut=""/>
+    <Action name="focus-view-right" shortcut=""/>
+    <Action name="detach-view" shortcut=""/>
+    <Action name="options_show_menubar" shortcut=""/>
+  </ActionProperties>
+</gui>
