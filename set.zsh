@@ -110,6 +110,7 @@ setup_claude_config() {
 
     safe_mkdir ~/.claude
     create_symlink "$SCRIPT_DIR/.claude.md" ~/.claude/CLAUDE.md "Claude Code configuration"
+    create_symlink "$SCRIPT_DIR/claude/keybindings.json" ~/.claude/keybindings.json "Claude Code keybindings"
 }
 
 setup_git_completion() {
